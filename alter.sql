@@ -1,0 +1,14 @@
+
+USE academic_erp;
+
+
+ALTER TABLE student_bills
+  ADD CONSTRAINT fk_sb_student FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_sb_bill FOREIGN KEY (bill_id) REFERENCES bills(id) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE student_payments
+  ADD CONSTRAINT fk_sp_student FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_sp_bill FOREIGN KEY (bill_id) REFERENCES bills(id) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE students
+MODIFY COLUMN password VARCHAR(255) NULL;

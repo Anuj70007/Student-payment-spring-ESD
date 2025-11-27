@@ -1,0 +1,45 @@
+CREATE DATABASE IF NOT EXISTS academic_erp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE academic_erp;
+
+
+CREATE TABLE IF NOT EXISTS students (
+  student_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  roll_number VARCHAR(50) NOT NULL UNIQUE,
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100),
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  photograph_path VARCHAR(512),
+  cgpa DECIMAL(4,2) NULL,
+  total_credits INT NULL,
+  graduation_year INT NULL,
+  domain_id BIGINT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS bills (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  description VARCHAR(512),
+  amount DECIMAL(10,2) NOT NULL,
+  bill_date DATE NULL,
+  deadline DATE NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE IF NOT EXISTS student_bills (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT NOT NULL,
+  bill_id BIGINT NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS student_payments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT NOT NULL,
+  description VARCHAR(512),
+  amount DECIMAL(10,2) NOT NULL,
+  payment_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  bill_id BIGINT NOT NULL
+);
